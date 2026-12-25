@@ -23,7 +23,7 @@ type Mangler interface {
 	// Unmangle is called for every source-field->mangled-field
 	// mapping-set, with the mangled-field and its populated value set. The
 	// implementation of Unmangle should return a reflect.Value that will
-	// be used for the next mangler or final struct value)
+	// be used for the next mangler or final struct value.
 	// Returned reflect.Value should be convertible to the field's type.
 	Unmangle(reflect.StructField, []FieldValueTuple) (reflect.Value, error)
 	// ShouldRecurse is called after Mangle for each field so nested struct

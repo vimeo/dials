@@ -110,7 +110,7 @@ func (a *AliasMangler) Mangle(sf reflect.StructField) ([]reflect.StructField, er
 }
 
 // Unmangle implements the Mangler interface and unwinds the alias copying
-// operation.  Note that if both the source and alias are both set in the
+// operation.  Note that if the source and alias are both set in the
 // configuration, an error will be returned.
 func (a *AliasMangler) Unmangle(sf reflect.StructField, fvs []FieldValueTuple) (reflect.Value, error) {
 	switch len(fvs) {

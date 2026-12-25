@@ -72,7 +72,7 @@ func (a AnonymousFlattenMangler) unmangleStruct(sf reflect.StructField, fvs []Fi
 				}
 			default:
 				// non-nilable field, just assume it's non-nil
-				// pointerification shold have made this nilable, though.
+				// pointerification should have made this nilable, though.
 				allNil = false
 			}
 			fvsIdx++
@@ -84,7 +84,7 @@ func (a AnonymousFlattenMangler) unmangleStruct(sf reflect.StructField, fvs []Fi
 // Unmangle is called for every source-field->mangled-field
 // mapping-set, with the mangled-field and its populated value set. The
 // implementation of Unmangle should return a reflect.Value that will
-// be used for the next mangler or final struct value)
+// be used for the next mangler or final struct value.
 // Returned reflect.Value should be convertible to the field's type.
 func (a AnonymousFlattenMangler) Unmangle(sf reflect.StructField, fvs []FieldValueTuple) (reflect.Value, error) {
 	if !sf.Anonymous {

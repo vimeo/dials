@@ -66,7 +66,7 @@ func (k *TagReformattingMangler) Mangle(sf reflect.StructField) ([]reflect.Struc
 // Unmangle is called for every source-field->mangled-field
 // mapping-set, with the mangled-field and its populated value set. The
 // implementation of Unmangle should return a reflect.Value that will
-// be used for the next mangler or final struct value)
+// be used for the next mangler or final struct value.
 func (k *TagReformattingMangler) Unmangle(sf reflect.StructField, vs []transform.FieldValueTuple) (reflect.Value, error) {
 	// we always return exactly one field in Mangle, so we can always
 	// return vs[0].Value (after a type conversion) without any issues
