@@ -8,14 +8,14 @@ import (
 // SingleTypeSubstitutionMangler implements Mangler, and converts between two types that are convertible to one another
 // Must be constructed with NewSingleTypeSubstitutionMangler to fill in the unexported reflect.Type fields.
 // The two types must be convertible (by Go's definition), so we can directly convert one value to the other.
-// The F type-argument is the "from" type, which is being being replaced.
+// The F type-argument is the "from" type, which is being replaced.
 // The T type-argument is the "to" type, which is taking its place during processing (and swapped back to F during Unmangle).
 type SingleTypeSubstitutionMangler[F, T any] struct {
 	from, to reflect.Type
 }
 
 // NewSingleTypeSubstitutionMangler constructs a new SingleTypeSubstitutionMangler, filling in the unexported fields.
-// The F type-argument is the "from" type, which is being being replaced.
+// The F type-argument is the "from" type, which is being replaced.
 // The T type-argument is the "to" type, which is taking its place during processing (and swapped back to F during Unmangle).
 // If T is not convertible to F, an error is returned. (only Unmangle converts
 // values back, so convertibility in the other direction is irrelevant)
@@ -95,7 +95,7 @@ func (s *SingleTypeSubstitutionMangler[F, T]) subType(t reflect.Type) (reflect.T
 // Unmangle is called for every source-field->mangled-field
 // mapping-set, with the mangled-field and its populated value set. The
 // implementation of Unmangle should return a reflect.Value that will
-// be used for the next mangler or final struct value)
+// be used for the next mangler or final struct value.
 // Returned reflect.Value should be convertible to the field's type.
 func (s *SingleTypeSubstitutionMangler[F, T]) Unmangle(sf reflect.StructField, fval []FieldValueTuple) (reflect.Value, error) {
 	// fortunately, we never drop fields, or split fields out, so this is easy :)

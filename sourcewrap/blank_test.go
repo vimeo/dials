@@ -204,7 +204,7 @@ func TestBlankSourceWatcher(t *testing.T) {
 		}
 	}
 
-	// Poke the the watching source, and verify that we get something back
+	// Poke the watching source, and verify that we get something back
 	triv.poke(ctx)
 	{
 		// Await the new value, since it's sent asynchronously

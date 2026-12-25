@@ -32,7 +32,7 @@ type Dials[T any] struct {
 func (d *Dials[T]) View() *T {
 	versioned := d.value.Load()
 	// v cannot be nil because we initialize this value immediately after
-	// creating the the Dials object
+	// creating the Dials object
 	return versioned.cfg
 }
 
@@ -40,7 +40,7 @@ func (d *Dials[T]) View() *T {
 func (d *Dials[T]) ViewVersion() (*T, CfgSerial[T]) {
 	versioned := d.value.Load()
 	// v cannot be nil because we initialize this value immediately after
-	// creating the the Dials object
+	// creating the Dials object
 	return versioned.cfg, CfgSerial[T]{s: versioned.serial, cfg: versioned.cfg}
 }
 
